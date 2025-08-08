@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: linear-gradient(45deg, #00c6ff, #0072ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive;
+        flex-direction: column;
+    }
+    h1 {
+        font-size: 4em;
+        color: white;
+        text-align: center;
+        text-shadow: 0 0 20px #ff00ff, 0 0 40px #00ffff;
+        animation: glow 1.5s infinite alternate;
+    }
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff3399; }
+        to { text-shadow: 0 0 20px #33ccff, 0 0 40px #ffcc00; }
+    }
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        animation: fall linear forwards;
+    }
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+    <h1>🎉  raveena bagda en n 02	🎊</h1>
+
+    <script>
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            confetti.style.animationDuration = (2 + Math.random() * 3) + 's';
+            confetti.style.width = confetti.style.height = (5 + Math.random() * 10) + 'px';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5000);
+        }
+        setInterval(createConfetti, 20);
+    </script>
+</body>
+</html>
